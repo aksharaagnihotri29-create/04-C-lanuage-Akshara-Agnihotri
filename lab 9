@@ -1,0 +1,187 @@
+Assignment quetions 
+\\Q1 prime number or not\\ 
+#include <stdio.h>
+
+int main()
+{
+    int n, i, count = 0;
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    if(n <= 1)
+    {
+        count = 1;
+    }
+    else
+    {
+        i = 2;
+
+        while(i <= n / 2)
+        {
+            if(n % i == 0)
+            {
+                count = 1;
+                break;
+            }
+            i++;
+        }
+    }
+
+    if(count == 0)
+    {
+        printf("%d is a Prime Number", n);
+    }
+    else
+    {
+        printf("%d is not a Prime Number", n);
+    }
+
+    return 0;
+}
+output
+Enter a number: 7
+7 is a Prime Number
+
+\\Q2 if else if statement \\
+#include <stdio.h>
+
+int main()
+{
+    int marks;
+
+    printf("Enter marks: ");
+    scanf("%d", &marks);
+
+    if(marks >= 90 && marks <= 100)
+    {
+        printf("Grade: A+");
+    }
+    else if(marks >= 80 && marks < 90)
+    {
+        printf("Grade: A");
+    }
+    else if(marks >= 70 && marks < 80)
+    {
+        printf("Grade: B");
+    }
+    else if(marks >= 60 && marks < 70)
+    {
+        printf("Grade: C");
+    }
+    else if(marks >= 40 && marks < 60)
+    {
+        printf("Grade: D");
+    }
+    else if(marks >= 0 && marks < 40)
+    {
+        printf("Grade: Fail");
+    }
+    else
+    {
+        printf("Invalid Marks");
+    }
+
+    return 0;
+}
+output
+Enter marks: 85
+Grade: A
+
+\\Q3 switch case \\
+#include <stdio.h>
+
+int main()
+{
+    int a, b;
+    char op;
+
+    printf("Enter first number: ");
+    scanf("%d", &a);
+
+    printf("Enter operator (+, -, *, /): ");
+    scanf(" %c", &op);
+
+    printf("Enter second number: ");
+    scanf("%d", &b);
+
+    switch(op)
+    {
+        case '+':
+            printf("Result = %d", a + b);
+            break;
+
+        case '-':
+            printf("Result = %d", a - b);
+            break;
+
+        case '*':
+            printf("Result = %d", a * b);
+            break;
+
+        case '/':
+            if(b != 0)
+                printf("Result = %d", a / b);
+            else
+                printf("Division by zero is not allowed");
+            break;
+
+        default:
+            printf("Invalid Operator");
+    }
+
+    return 0;
+}
+output
+Enter first number: 10
+Enter operator (+, -, *, /): +
+Enter second number: 20
+Result = 30
+
+\\Q4 Write a C program to print numbers from 1 to 50 using a loop, but skip the multiples of 5 using the continue statement.\\
+#include <stdio.h>
+
+int main()
+{
+    int i;
+
+    for(i = 1; i <= 50; i++)
+    {
+        if(i % 5 == 0)
+            continue;
+
+        printf("%d ", i);
+    }
+
+    return 0;
+}
+output 
+1 2 3 4 6 7 8 9 11 12 13 14
+16 17 18 19 21 22 23 24 26
+27 28 29 31 32 33 34 36 37
+38 39 41 42 43 44 46 47 48 49
+
+\\Q5. Write a C program to print numbers from 1 to 100 and stop the loop when the number reaches 50 using the break statement.\\
+#include <stdio.h>
+
+int main()
+{
+    int i;
+
+    for(i = 1; i <= 100; i++)
+    {
+        if(i == 50)
+            break;
+
+        printf("%d ", i);
+    }
+
+    return 0;
+}
+output
+1 2 3 4 5 6 7 8 9 10
+11 12 13 14 15 16 17 18 19 20
+21 22 23 24 25 26 27 28 29 30
+31 32 33 34 35 36 37 38 39 40
+41 42 43 44 45 46 47 48 49
+
