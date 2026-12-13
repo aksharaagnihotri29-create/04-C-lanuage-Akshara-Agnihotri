@@ -1,0 +1,217 @@
+Q16. Write a C program to demonstrate the use of the exit() function with a suitable condition.\\
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    int n;
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    if(n < 0)
+    {
+        printf("Negative number entered.\n");
+        printf("Program terminated.\n");
+        exit(0);
+    }
+
+    printf("You entered: %d", n);
+
+    return 0;
+}
+output
+Enter a number: -5
+Negative number entered.
+Program terminated.
+
+\\Q17. Write a C program to swap two numbers using pointers and display their values before and after swapping.\\
+#include <stdio.h>
+
+void swap(int *a, int *b)
+{
+    int temp;
+
+    temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+int main()
+{
+    int x = 10, y = 20;
+
+    printf("Before swapping:\n");
+    printf("x = %d\n", x);
+    printf("y = %d\n", y);
+
+    swap(&x, &y);
+
+    printf("\nAfter swapping:\n");
+    printf("x = %d\n", x);
+    printf("y = %d\n", y);
+
+    return 0;
+}
+output
+Before swapping:
+x = 10
+y = 20
+
+After swapping:
+x = 20
+y = 10
+
+\\Q18. Write a C program using a structure to store and display the details of a student, including name, roll number and marks.\\
+#include <stdio.h>
+
+struct Student
+{
+    char name[50];
+    int roll;
+    float marks;
+};
+
+int main()
+{
+    struct Student s;
+
+    printf("Enter student name: ");
+    scanf("%49s", s.name);
+
+    printf("Enter roll number: ");
+    scanf("%d", &s.roll);
+
+    printf("Enter marks: ");
+    scanf("%f", &s.marks);
+    printf("\nStudent Details\n");
+    printf("Name: %s\n", s.name);
+    printf("Roll Number: %d\n", s.roll);
+    printf("Marks: %.2f\n", s.marks);
+
+    return 0;
+}
+output
+Enter student name: Akshara
+Enter roll number: 101
+Enter marks: 85.5
+
+Student Details
+Name: Akshara
+Roll Number: 101
+Marks: 85.50
+  \\Q19. Write a C program using an array of structures to store the details of 5 employees and display the details of an employee based on a given condition.\\
+#include <stdio.h>
+
+struct Employee
+{
+    int id;
+    char name[50];
+    float salary;
+};
+
+int main()
+{
+    struct Employee e[5];
+    int i;
+
+    for(i = 0; i < 5; i++)
+    {
+        printf("\nEnter details of employee %d\n", i + 1);
+
+        printf("Enter ID: ");
+        scanf("%d", &e[i].id);
+
+        printf("Enter name: ");
+        scanf("%49s", e[i].name);
+
+        printf("Enter salary: ");
+        scanf("%f", &e[i].salary);
+    }
+
+    printf("\nEmployees with salary above 20000:\n");
+
+    for(i = 0; i < 5; i++)
+    {
+        if(e[i].salary > 20000)
+        {
+            printf("\nID: %d", e[i].id);
+            printf("\nName: %s", e[i].name);
+            printf("\nSalary: %.2f\n", e[i].salary);
+        }
+    }
+
+    return 0;
+}
+output
+  Enter details of employee 1
+Enter ID: 101
+Enter name: Rahul
+Enter salary: 25000
+
+Enter details of employee 2
+Enter ID: 102
+Enter name: Aman
+Enter salary: 18000
+
+Enter details of employee 3
+Enter ID: 103
+Enter name: Priya
+Enter salary: 30000
+
+Enter details of employee 4
+Enter ID: 104
+Enter name: Neha
+Enter salary: 15000
+
+Enter details of employee 5
+Enter ID: 105
+Enter name: Rohan
+Enter salary: 22000
+
+Employees with salary above 20000:
+
+ID: 101
+Name: Rahul
+Salary: 25000.00
+
+ID: 103
+Name: Priya
+Salary: 30000.00
+
+ID: 105
+Name: Rohan
+Salary: 22000.00
+
+  \\Q20. Write a C program to demonstrate the use of a union and display its members.\\
+  #include <stdio.h>
+#include <string.h>
+
+union Data
+{
+    int number;
+    float price;
+    char name[20];
+};
+
+int main()
+{
+    union Data d;
+
+    d.number = 10;
+    printf("Integer value = %d\n", d.number);
+
+    d.price = 25.50;
+    printf("Float value = %.2f\n", d.price);
+
+    strcpy(d.name, "Hello");
+    printf("String value = %s\n", d.name);
+
+    return 0;
+}
+output
+  Integer value = 10
+Float value = 25.50
+String value = Hello
+  
+
